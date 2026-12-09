@@ -14,6 +14,7 @@ import (
 	"github.com/coopnorge/provider-upjet-spacelift/config/environmentvariable"
 	"github.com/coopnorge/provider-upjet-spacelift/config/gcpserviceaccount"
 	"github.com/coopnorge/provider-upjet-spacelift/config/module"
+	"github.com/coopnorge/provider-upjet-spacelift/config/mountedfile"
 	"github.com/coopnorge/provider-upjet-spacelift/config/space"
 	"github.com/coopnorge/provider-upjet-spacelift/config/stack"
 )
@@ -59,6 +60,7 @@ func GetProvider() *ujconfig.Provider {
 		context.Configure,
 		environmentvariable.Configure,
 		gcpserviceaccount.Configure,
+		mountedfile.Configure,
 	} {
 		configure(pc)
 	}
@@ -91,6 +93,7 @@ func GetProviderNamespaced() *ujconfig.Provider {
 		context.Configure,
 		environmentvariable.Configure,
 		gcpserviceaccount.Configure,
+		mountedfile.Configure,
 	} {
 		configure(pc)
 	}

@@ -14,6 +14,7 @@ import (
 	environmentvariable "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/environmentvariable/environmentvariable"
 	gcpserviceaccount "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/gcpserviceaccount/gcpserviceaccount"
 	module "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/module/module"
+	mountedfile "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/mountedfile/mountedfile"
 	space "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/space/space"
 	stack "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/stack/stack"
 )
@@ -27,6 +28,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		environmentvariable.Setup,
 		gcpserviceaccount.Setup,
 		module.Setup,
+		mountedfile.Setup,
 		space.Setup,
 		stack.Setup,
 	} {
@@ -46,6 +48,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		environmentvariable.SetupGated,
 		gcpserviceaccount.SetupGated,
 		module.SetupGated,
+		mountedfile.SetupGated,
 		space.SetupGated,
 		stack.SetupGated,
 	} {
@@ -64,6 +67,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		environmentvariable.SetupWebhookWithManager,
 		gcpserviceaccount.SetupWebhookWithManager,
 		module.SetupWebhookWithManager,
+		mountedfile.SetupWebhookWithManager,
 		space.SetupWebhookWithManager,
 		stack.SetupWebhookWithManager,
 	} {

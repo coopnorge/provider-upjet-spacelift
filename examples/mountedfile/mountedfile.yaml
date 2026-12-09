@@ -1,0 +1,25 @@
+apiVersion: mountedfile.spacelift.upbound.io/v1alpha1
+kind: MountedFile
+metadata:
+  annotations:
+    meta.crossplane.io/example-id: mountedfile/v1alpha1/mountedfile
+  labels:
+    testing.crossplane.io/example-name: examplemountedfile
+  name: examplemountedfile
+spec:
+  forProvider:
+    relativePath: gcp-credentials.json
+    writeOnly: false
+    contentSecretRef:
+      key: example
+      name: examplemountedfilesecret
+      namespace: default
+    contextIdRef:
+      name: example-context
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: examplemountedfilesecret
+stringData:
+  example: eyJ0eXBlIjogImV4dGVybmFsX2FjY291bnQifQ==

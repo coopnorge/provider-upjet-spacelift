@@ -1,0 +1,18 @@
+apiVersion: mountedfile.spacelift.m.crossplane.io/v1alpha1
+kind: MountedFile
+metadata:
+  annotations:
+    meta.upbound.io/example-id: mountedfile/v1alpha1/mountedfile
+  labels:
+    testing.upbound.io/example-name: ireland-kubeconfig
+  name: ireland-kubeconfig
+  namespace: upbound-system
+spec:
+  forProvider:
+    contentSecretRef:
+      key: attribute.json")
+      name: example-
+    contextIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    relativePath: kubeconfig
