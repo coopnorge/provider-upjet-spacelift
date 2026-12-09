@@ -19,9 +19,11 @@ type MountedFileInitParameters struct {
 	// Content of the mounted file encoded using Base-64
 	ContentSecretRef *v1.SecretKeySelector `json:"contentSecretRef,omitempty" tf:"-"`
 
+	// only) Content of the mounted file encoded using Base-64. The content is not stored in the state. Modify content_wo_version to trigger an update.11+.
 	// Content of the mounted file encoded using Base-64. The content is not stored in the state. Modify content_wo_version to trigger an update.11+.
 	ContentWoSecretRef *v1.SecretKeySelector `json:"contentWoSecretRef,omitempty" tf:"-"`
 
+	// (String) Used together with content_wo to trigger an update to the content. Increment this value when an update to content_wo is required.11+.
 	// Used together with content_wo to trigger an update to the content. Increment this value when an update to content_wo is required.11+.
 	ContentWoVersion *string `json:"contentWoVersion,omitempty" tf:"content_wo_version,omitempty"`
 
@@ -83,6 +85,7 @@ type MountedFileObservation struct {
 	// SHA-256 checksum of the value
 	Checksum *string `json:"checksum,omitempty" tf:"checksum,omitempty"`
 
+	// (String) Used together with content_wo to trigger an update to the content. Increment this value when an update to content_wo is required.11+.
 	// Used together with content_wo to trigger an update to the content. Increment this value when an update to content_wo is required.11+.
 	ContentWoVersion *string `json:"contentWoVersion,omitempty" tf:"content_wo_version,omitempty"`
 
@@ -121,10 +124,12 @@ type MountedFileParameters struct {
 	// +kubebuilder:validation:Optional
 	ContentSecretRef *v1.SecretKeySelector `json:"contentSecretRef,omitempty" tf:"-"`
 
+	// only) Content of the mounted file encoded using Base-64. The content is not stored in the state. Modify content_wo_version to trigger an update.11+.
 	// Content of the mounted file encoded using Base-64. The content is not stored in the state. Modify content_wo_version to trigger an update.11+.
 	// +kubebuilder:validation:Optional
 	ContentWoSecretRef *v1.SecretKeySelector `json:"contentWoSecretRef,omitempty" tf:"-"`
 
+	// (String) Used together with content_wo to trigger an update to the content. Increment this value when an update to content_wo is required.11+.
 	// Used together with content_wo to trigger an update to the content. Increment this value when an update to content_wo is required.11+.
 	// +kubebuilder:validation:Optional
 	ContentWoVersion *string `json:"contentWoVersion,omitempty" tf:"content_wo_version,omitempty"`

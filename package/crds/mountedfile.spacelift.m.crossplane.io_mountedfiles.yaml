@@ -78,9 +78,9 @@ spec:
                     - name
                     type: object
                   contentWoSecretRef:
-                    description: Content of the mounted file encoded using Base-64.
-                      The content is not stored in the state. Modify content_wo_version
-                      to trigger an update.11+.
+                    description: |-
+                      only) Content of the mounted file encoded using Base-64. The content is not stored in the state. Modify content_wo_version to trigger an update.11+.
+                      Content of the mounted file encoded using Base-64. The content is not stored in the state. Modify content_wo_version to trigger an update.11+.
                     properties:
                       key:
                         type: string
@@ -92,9 +92,9 @@ spec:
                     - name
                     type: object
                   contentWoVersion:
-                    description: Used together with content_wo to trigger an update
-                      to the content. Increment this value when an update to content_wo
-                      is required.11+.
+                    description: |-
+                      (String) Used together with content_wo to trigger an update to the content. Increment this value when an update to content_wo is required.11+.
+                      Used together with content_wo to trigger an update to the content. Increment this value when an update to content_wo is required.11+.
                     type: string
                   contextId:
                     description: |-
@@ -395,9 +395,9 @@ spec:
                     - name
                     type: object
                   contentWoSecretRef:
-                    description: Content of the mounted file encoded using Base-64.
-                      The content is not stored in the state. Modify content_wo_version
-                      to trigger an update.11+.
+                    description: |-
+                      only) Content of the mounted file encoded using Base-64. The content is not stored in the state. Modify content_wo_version to trigger an update.11+.
+                      Content of the mounted file encoded using Base-64. The content is not stored in the state. Modify content_wo_version to trigger an update.11+.
                     properties:
                       key:
                         type: string
@@ -409,9 +409,9 @@ spec:
                     - name
                     type: object
                   contentWoVersion:
-                    description: Used together with content_wo to trigger an update
-                      to the content. Increment this value when an update to content_wo
-                      is required.11+.
+                    description: |-
+                      (String) Used together with content_wo to trigger an update to the content. Increment this value when an update to content_wo is required.11+.
+                      Used together with content_wo to trigger an update to the content. Increment this value when an update to content_wo is required.11+.
                     type: string
                   contextId:
                     description: |-
@@ -758,9 +758,9 @@ spec:
                       SHA-256 checksum of the value
                     type: string
                   contentWoVersion:
-                    description: Used together with content_wo to trigger an update
-                      to the content. Increment this value when an update to content_wo
-                      is required.11+.
+                    description: |-
+                      (String) Used together with content_wo to trigger an update to the content. Increment this value when an update to content_wo is required.11+.
+                      Used together with content_wo to trigger an update to the content. Increment this value when an update to content_wo is required.11+.
                     type: string
                   contextId:
                     description: |-
