@@ -14,6 +14,7 @@ import (
 	v1alpha1environmentvariable "github.com/coopnorge/provider-upjet-spacelift/apis/namespaced/environmentvariable/v1alpha1"
 	v1alpha1gcpserviceaccount "github.com/coopnorge/provider-upjet-spacelift/apis/namespaced/gcpserviceaccount/v1alpha1"
 	v1alpha1module "github.com/coopnorge/provider-upjet-spacelift/apis/namespaced/module/v1alpha1"
+	v1alpha1mountedfile "github.com/coopnorge/provider-upjet-spacelift/apis/namespaced/mountedfile/v1alpha1"
 	v1alpha1space "github.com/coopnorge/provider-upjet-spacelift/apis/namespaced/space/v1alpha1"
 	v1alpha1stack "github.com/coopnorge/provider-upjet-spacelift/apis/namespaced/stack/v1alpha1"
 	v1alpha1apis "github.com/coopnorge/provider-upjet-spacelift/apis/v1alpha1"
@@ -27,6 +28,7 @@ func init() {
 		v1alpha1environmentvariable.SchemeBuilder.AddToScheme,
 		v1alpha1gcpserviceaccount.SchemeBuilder.AddToScheme,
 		v1alpha1module.SchemeBuilder.AddToScheme,
+		v1alpha1mountedfile.SchemeBuilder.AddToScheme,
 		v1alpha1space.SchemeBuilder.AddToScheme,
 		v1alpha1stack.SchemeBuilder.AddToScheme,
 		v1alpha1apis.SchemeBuilder.AddToScheme,
