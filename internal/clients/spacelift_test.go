@@ -32,7 +32,19 @@ func TestTerraformSetupBuilder(t *testing.T) {
 		t.Fatalf("apis.AddToScheme: %v", err)
 	}
 
-	credsJSON := `{"api_key_endpoint":"https://example.app.spacelift.io","api_key_id":"test-id","api_key_secret":"test-secret"}`
+	const (
+		testSecretName        = "creds"
+		testCredentialsKey    = "credentials"
+		testProviderConfig    = "default"
+		testCrossplaneNS      = "crossplane-system"
+		testTeamNS            = "team-a"
+		testSpaceName         = "my-space"
+		testSpaceliftEndpoint = "https://example.app.spacelift.io"
+		testSpaceliftKeyID    = "test-id"
+		testSpaceliftSecret   = "test-secret"
+	)
+
+	credsJSON := `{"api_key_endpoint":"` + testSpaceliftEndpoint + `","api_key_id":"` + testSpaceliftKeyID + `","api_key_secret":"` + testSpaceliftSecret + `"}`
 
 	cases := map[string]struct {
 		objects []runtime.Object
@@ -41,21 +53,21 @@ func TestTerraformSetupBuilder(t *testing.T) {
 		"ClusterScopedProviderConfig": {
 			objects: []runtime.Object{
 				&corev1.Secret{
-					ObjectMeta: metav1.ObjectMeta{Name: "creds", Namespace: "crossplane-system"},
-					Data:       map[string][]byte{"credentials": []byte(credsJSON)},
+					ObjectMeta: metav1.ObjectMeta{Name: testSecretName, Namespace: testCrossplaneNS},
+					Data:       map[string][]byte{testCredentialsKey: []byte(credsJSON)},
 				},
 				&clusterv1beta1.ProviderConfig{
-					ObjectMeta: metav1.ObjectMeta{Name: "default"},
+					ObjectMeta: metav1.ObjectMeta{Name: testProviderConfig},
 					Spec: clusterv1beta1.ProviderConfigSpec{
 						Credentials: clusterv1beta1.ProviderCredentials{
 							Source: xpv1.CredentialsSourceSecret,
 							CommonCredentialSelectors: xpv1.CommonCredentialSelectors{
 								SecretRef: &xpv1.SecretKeySelector{
 									SecretReference: xpv1.SecretReference{
-										Name:      "creds",
-										Namespace: "crossplane-system",
+										Name:      testSecretName,
+										Namespace: testCrossplaneNS,
 									},
-									Key: "credentials",
+									Key: testCredentialsKey,
 								},
 							},
 						},
@@ -63,10 +75,10 @@ func TestTerraformSetupBuilder(t *testing.T) {
 				},
 			},
 			mg: &clusterspace.Space{
-				ObjectMeta: metav1.ObjectMeta{Name: "my-space", UID: "uid-1"},
+				ObjectMeta: metav1.ObjectMeta{Name: testSpaceName, UID: "uid-1"},
 				Spec: clusterspace.SpaceSpec{
 					ResourceSpec: xpv1.ResourceSpec{
-						ProviderConfigReference: &xpv1.Reference{Name: "default"},
+						ProviderConfigReference: &xpv1.Reference{Name: testProviderConfig},
 					},
 				},
 			},
@@ -74,20 +86,20 @@ func TestTerraformSetupBuilder(t *testing.T) {
 		"NamespacedProviderConfig": {
 			objects: []runtime.Object{
 				&corev1.Secret{
-					ObjectMeta: metav1.ObjectMeta{Name: "creds", Namespace: "team-a"},
-					Data:       map[string][]byte{"credentials": []byte(credsJSON)},
+					ObjectMeta: metav1.ObjectMeta{Name: testSecretName, Namespace: testTeamNS},
+					Data:       map[string][]byte{testCredentialsKey: []byte(credsJSON)},
 				},
 				&namespacedv1beta1.ProviderConfig{
-					ObjectMeta: metav1.ObjectMeta{Name: "default", Namespace: "team-a"},
+					ObjectMeta: metav1.ObjectMeta{Name: testProviderConfig, Namespace: testTeamNS},
 					Spec: namespacedv1beta1.ProviderConfigSpec{
 						Credentials: namespacedv1beta1.ProviderCredentials{
 							Source: xpv1.CredentialsSourceSecret,
 							CommonCredentialSelectors: xpv1.CommonCredentialSelectors{
 								SecretRef: &xpv1.SecretKeySelector{
 									SecretReference: xpv1.SecretReference{
-										Name: "creds",
+										Name: testSecretName,
 									},
-									Key: "credentials",
+									Key: testCredentialsKey,
 								},
 							},
 						},
@@ -95,11 +107,11 @@ func TestTerraformSetupBuilder(t *testing.T) {
 				},
 			},
 			mg: &namespacedspace.Space{
-				ObjectMeta: metav1.ObjectMeta{Name: "my-space", Namespace: "team-a", UID: "uid-2"},
+				ObjectMeta: metav1.ObjectMeta{Name: testSpaceName, Namespace: testTeamNS, UID: "uid-2"},
 				Spec: namespacedspace.SpaceSpec{
 					ManagedResourceSpec: xpv2.ManagedResourceSpec{
 						ProviderConfigReference: &xpv1.ProviderConfigReference{
-							Name: "default",
+							Name: testProviderConfig,
 							Kind: namespacedv1beta1.ProviderConfigKind,
 						},
 					},
@@ -109,21 +121,21 @@ func TestTerraformSetupBuilder(t *testing.T) {
 		"NamespacedClusterProviderConfig": {
 			objects: []runtime.Object{
 				&corev1.Secret{
-					ObjectMeta: metav1.ObjectMeta{Name: "creds", Namespace: "crossplane-system"},
-					Data:       map[string][]byte{"credentials": []byte(credsJSON)},
+					ObjectMeta: metav1.ObjectMeta{Name: testSecretName, Namespace: testCrossplaneNS},
+					Data:       map[string][]byte{testCredentialsKey: []byte(credsJSON)},
 				},
 				&namespacedv1beta1.ClusterProviderConfig{
-					ObjectMeta: metav1.ObjectMeta{Name: "default"},
+					ObjectMeta: metav1.ObjectMeta{Name: testProviderConfig},
 					Spec: namespacedv1beta1.ProviderConfigSpec{
 						Credentials: namespacedv1beta1.ProviderCredentials{
 							Source: xpv1.CredentialsSourceSecret,
 							CommonCredentialSelectors: xpv1.CommonCredentialSelectors{
 								SecretRef: &xpv1.SecretKeySelector{
 									SecretReference: xpv1.SecretReference{
-										Name:      "creds",
-										Namespace: "crossplane-system",
+										Name:      testSecretName,
+										Namespace: testCrossplaneNS,
 									},
-									Key: "credentials",
+									Key: testCredentialsKey,
 								},
 							},
 						},
@@ -131,11 +143,11 @@ func TestTerraformSetupBuilder(t *testing.T) {
 				},
 			},
 			mg: &namespacedspace.Space{
-				ObjectMeta: metav1.ObjectMeta{Name: "my-space", Namespace: "team-a", UID: "uid-3"},
+				ObjectMeta: metav1.ObjectMeta{Name: testSpaceName, Namespace: testTeamNS, UID: "uid-3"},
 				Spec: namespacedspace.SpaceSpec{
 					ManagedResourceSpec: xpv2.ManagedResourceSpec{
 						ProviderConfigReference: &xpv1.ProviderConfigReference{
-							Name: "default",
+							Name: testProviderConfig,
 							Kind: namespacedv1beta1.ClusterProviderConfigKind,
 						},
 					},
@@ -153,14 +165,14 @@ func TestTerraformSetupBuilder(t *testing.T) {
 			if err != nil {
 				t.Fatalf("setupFn returned error: %v", err)
 			}
-			if got := ps.Configuration[keyBaseURL]; got != "https://example.app.spacelift.io" {
-				t.Errorf("expected %s=%q, got %v", keyBaseURL, "https://example.app.spacelift.io", got)
+			if got := ps.Configuration[keyBaseURL]; got != testSpaceliftEndpoint {
+				t.Errorf("expected %s=%q, got %v", keyBaseURL, testSpaceliftEndpoint, got)
 			}
-			if got := ps.Configuration[keyOwner]; got != "test-id" {
-				t.Errorf("expected %s=%q, got %v", keyOwner, "test-id", got)
+			if got := ps.Configuration[keyOwner]; got != testSpaceliftKeyID {
+				t.Errorf("expected %s=%q, got %v", keyOwner, testSpaceliftKeyID, got)
 			}
-			if got := ps.Configuration[keyToken]; got != "test-secret" {
-				t.Errorf("expected %s=%q, got %v", keyToken, "test-secret", got)
+			if got := ps.Configuration[keyToken]; got != testSpaceliftSecret {
+				t.Errorf("expected %s=%q, got %v", keyToken, testSpaceliftSecret, got)
 			}
 		})
 	}
