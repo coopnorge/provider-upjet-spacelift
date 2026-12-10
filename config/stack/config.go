@@ -8,5 +8,8 @@ func Configure(p *config.Provider) {
 		r.References["space_id"] = config.Reference{
 			TerraformName: "spacelift_space",
 		}
+		r.LateInitializer = config.LateInitializer{
+			IgnoredFields: []string{"github_action_deploy"},
+		}
 	})
 }
