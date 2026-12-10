@@ -37,18 +37,6 @@ func GetProvider() *ujconfig.Provider {
 		ujconfig.WithShortName("spacelift"),
 		ujconfig.WithIncludeList(ExternalNameConfigured()),
 		ujconfig.WithFeaturesPackage("internal/features"),
-		ujconfig.WithBasePackages(ujconfig.BasePackages{
-			APIVersion: []string{
-				"../v1alpha1",
-				"../v1beta1",
-			},
-			Controller: []string{
-				"../providerconfig",
-			},
-			ControllerMap: map[string]string{
-				"../providerconfig": ujconfig.PackageNameConfig,
-			},
-		}),
 		ujconfig.WithDefaultResourceOptions(
 			ExternalNameConfigurations(),
 		))
@@ -76,15 +64,12 @@ func GetProviderNamespaced() *ujconfig.Provider {
 		ujconfig.WithShortName("spacelift"),
 		ujconfig.WithIncludeList(ExternalNameConfigured()),
 		ujconfig.WithFeaturesPackage("internal/features"),
-		ujconfig.WithBasePackages(ujconfig.BasePackages{
-			APIVersion: []string{
-				"../v1alpha1",
-				"../v1beta1",
-			},
-		}),
 		ujconfig.WithDefaultResourceOptions(
 			ExternalNameConfigurations(),
-		))
+		),
+		ujconfig.WithExampleManifestConfiguration(ujconfig.ExampleManifestConfiguration{
+			ManagedResourceNamespace: "crossplane-system",
+		}))
 
 	for _, configure := range []func(provider *ujconfig.Provider){
 		module.Configure,

@@ -6,7 +6,7 @@ metadata:
   labels:
     testing.upbound.io/example-name: development
   name: development
-  namespace: upbound-system
+  namespace: crossplane-system
 spec:
   forProvider:
     description: This a child of the root space. It contains all the resources common

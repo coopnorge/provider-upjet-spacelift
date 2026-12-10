@@ -45,7 +45,7 @@ func TestSetupDoesNotPanic(t *testing.T) {
 	metricRecorder := managed.NewMRMetricRecorder()
 	stateMetrics := statemetrics.NewMRStateMetrics()
 
-	o := tjcontroller.Options{
+	clusterOpts := tjcontroller.Options{
 		Options: xpcontroller.Options{
 			Logger:                  log,
 			GlobalRateLimiter:       ratelimiter.NewGlobal(10),
@@ -63,10 +63,28 @@ func TestSetupDoesNotPanic(t *testing.T) {
 		SetupFn:        clients.TerraformSetupBuilder("1.7.0", "spacelift-io/terraform-provider-spacelift", "v1.53.5"),
 	}
 
-	if err := clustercontroller.Setup(mgr, o); err != nil {
+	namespacedOpts := tjcontroller.Options{
+		Options: xpcontroller.Options{
+			Logger:                  log,
+			GlobalRateLimiter:       ratelimiter.NewGlobal(10),
+			PollInterval:            10 * time.Minute,
+			MaxConcurrentReconciles: 10,
+			Features:                &feature.Flags{},
+			MetricOptions: &xpcontroller.MetricOptions{
+				PollStateMetricInterval: 5 * time.Second,
+				MRMetrics:               metricRecorder,
+				MRStateMetrics:          stateMetrics,
+			},
+		},
+		Provider:       config.GetProviderNamespaced(),
+		WorkspaceStore: terraform.NewWorkspaceStore(log),
+		SetupFn:        clients.TerraformSetupBuilder("1.7.0", "spacelift-io/terraform-provider-spacelift", "v1.53.5"),
+	}
+
+	if err := clustercontroller.Setup(mgr, clusterOpts); err != nil {
 		t.Fatalf("clustercontroller.Setup (main.go boot wiring) failed: %v", err)
 	}
-	if err := namespacedcontroller.Setup(mgr, o); err != nil {
+	if err := namespacedcontroller.Setup(mgr, namespacedOpts); err != nil {
 		t.Fatalf("namespacedcontroller.Setup (main.go boot wiring) failed: %v", err)
 	}
 }

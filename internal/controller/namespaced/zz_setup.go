@@ -15,6 +15,7 @@ import (
 	gcpserviceaccount "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/gcpserviceaccount/gcpserviceaccount"
 	module "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/module/module"
 	mountedfile "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/mountedfile/mountedfile"
+	providerconfig "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/providerconfig"
 	space "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/space/space"
 	stack "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/stack/stack"
 )
@@ -29,6 +30,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		gcpserviceaccount.Setup,
 		module.Setup,
 		mountedfile.Setup,
+		providerconfig.Setup,
 		space.Setup,
 		stack.Setup,
 	} {
@@ -49,6 +51,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		gcpserviceaccount.SetupGated,
 		module.SetupGated,
 		mountedfile.SetupGated,
+		providerconfig.SetupGated,
 		space.SetupGated,
 		stack.SetupGated,
 	} {
@@ -68,6 +71,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		gcpserviceaccount.SetupWebhookWithManager,
 		module.SetupWebhookWithManager,
 		mountedfile.SetupWebhookWithManager,
+		providerconfig.SetupWebhookWithManager,
 		space.SetupWebhookWithManager,
 		stack.SetupWebhookWithManager,
 	} {
