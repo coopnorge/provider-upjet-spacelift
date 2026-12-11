@@ -15,9 +15,9 @@ import (
 	gcpserviceaccount "github.com/coopnorge/provider-upjet-spacelift/internal/controller/cluster/gcpserviceaccount/gcpserviceaccount"
 	module "github.com/coopnorge/provider-upjet-spacelift/internal/controller/cluster/module/module"
 	mountedfile "github.com/coopnorge/provider-upjet-spacelift/internal/controller/cluster/mountedfile/mountedfile"
+	providerconfig "github.com/coopnorge/provider-upjet-spacelift/internal/controller/cluster/providerconfig"
 	space "github.com/coopnorge/provider-upjet-spacelift/internal/controller/cluster/space/space"
 	stack "github.com/coopnorge/provider-upjet-spacelift/internal/controller/cluster/stack/stack"
-	providerconfig "github.com/coopnorge/provider-upjet-spacelift/internal/controller/providerconfig"
 )
 
 // Setup creates all controllers with the supplied logger and adds them to
@@ -30,9 +30,9 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		gcpserviceaccount.Setup,
 		module.Setup,
 		mountedfile.Setup,
+		providerconfig.Setup,
 		space.Setup,
 		stack.Setup,
-		providerconfig.Setup,
 	} {
 		if err := setup(mgr, o); err != nil {
 			return err
@@ -51,9 +51,9 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		gcpserviceaccount.SetupGated,
 		module.SetupGated,
 		mountedfile.SetupGated,
+		providerconfig.SetupGated,
 		space.SetupGated,
 		stack.SetupGated,
-		providerconfig.SetupGated,
 	} {
 		if err := setup(mgr, o); err != nil {
 			return err
@@ -71,9 +71,9 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		gcpserviceaccount.SetupWebhookWithManager,
 		module.SetupWebhookWithManager,
 		mountedfile.SetupWebhookWithManager,
+		providerconfig.SetupWebhookWithManager,
 		space.SetupWebhookWithManager,
 		stack.SetupWebhookWithManager,
-		providerconfig.SetupWebhookWithManager,
 	} {
 		if err := setup(mgr); err != nil {
 			return err

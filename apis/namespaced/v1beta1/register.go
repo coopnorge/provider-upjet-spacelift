@@ -1,15 +1,20 @@
+/*
+Copyright 2021 Upbound Inc.
+*/
+
 package v1beta1
 
 import (
 	"reflect"
 
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/runtime/schema"
-	"sigs.k8s.io/controller-runtime/pkg/scheme"
 )
 
 // Package type metadata.
 const (
-	Group   = "spacelift.upbound.io"
+	Group   = "spacelift.m.crossplane.io"
 	Version = "v1beta1"
 )
 
@@ -18,7 +23,7 @@ var (
 	SchemeGroupVersion = schema.GroupVersion{Group: Group, Version: Version}
 
 	// SchemeBuilder is used to add go types to the GroupVersionKind scheme
-	SchemeBuilder = &scheme.Builder{GroupVersion: SchemeGroupVersion} //nolint:staticcheck // SA1019: scheme.Builder is deprecated but still used by generated code and upstream patterns
+	SchemeBuilder = runtime.NewSchemeBuilder()
 )
 
 // ProviderConfig type metadata.
@@ -27,6 +32,14 @@ var (
 	ProviderConfigGroupKind        = schema.GroupKind{Group: Group, Kind: ProviderConfigKind}.String()
 	ProviderConfigKindAPIVersion   = ProviderConfigKind + "." + SchemeGroupVersion.String()
 	ProviderConfigGroupVersionKind = SchemeGroupVersion.WithKind(ProviderConfigKind)
+)
+
+// ClusterProviderConfig type metadata.
+var (
+	ClusterProviderConfigKind             = reflect.TypeFor[ClusterProviderConfig]().Name()
+	ClusterProviderConfigGroupKind        = schema.GroupKind{Group: Group, Kind: ClusterProviderConfigKind}.String()
+	ClusterProviderConfigKindAPIVersion   = ClusterProviderConfigKind + "." + SchemeGroupVersion.String()
+	ClusterProviderConfigGroupVersionKind = SchemeGroupVersion.WithKind(ClusterProviderConfigKind)
 )
 
 // ProviderConfigUsage type metadata.
@@ -43,6 +56,13 @@ var (
 )
 
 func init() {
-	SchemeBuilder.Register(&ProviderConfig{}, &ProviderConfigList{})
-	SchemeBuilder.Register(&ProviderConfigUsage{}, &ProviderConfigUsageList{})
+	SchemeBuilder.Register(func(s *runtime.Scheme) error {
+		s.AddKnownTypes(SchemeGroupVersion,
+			&ProviderConfig{}, &ProviderConfigList{},
+			&ClusterProviderConfig{}, &ClusterProviderConfigList{},
+			&ProviderConfigUsage{}, &ProviderConfigUsageList{},
+		)
+		metav1.AddToGroupVersion(s, SchemeGroupVersion)
+		return nil
+	})
 }

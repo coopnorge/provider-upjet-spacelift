@@ -9,16 +9,12 @@ import (
 
 	clusterapis "github.com/coopnorge/provider-upjet-spacelift/apis/cluster"
 	namespacedapis "github.com/coopnorge/provider-upjet-spacelift/apis/namespaced"
-	"github.com/coopnorge/provider-upjet-spacelift/apis/v1alpha1"
-	"github.com/coopnorge/provider-upjet-spacelift/apis/v1beta1"
 )
 
 func init() {
 	AddToSchemes = append(AddToSchemes,
 		clusterapis.AddToScheme,
 		namespacedapis.AddToScheme,
-		v1alpha1.SchemeBuilder.AddToScheme,
-		v1beta1.SchemeBuilder.AddToScheme,
 	)
 }
 

@@ -17,8 +17,8 @@ import (
 	v1alpha1mountedfile "github.com/coopnorge/provider-upjet-spacelift/apis/cluster/mountedfile/v1alpha1"
 	v1alpha1space "github.com/coopnorge/provider-upjet-spacelift/apis/cluster/space/v1alpha1"
 	v1alpha1stack "github.com/coopnorge/provider-upjet-spacelift/apis/cluster/stack/v1alpha1"
-	v1alpha1apis "github.com/coopnorge/provider-upjet-spacelift/apis/v1alpha1"
-	v1beta1 "github.com/coopnorge/provider-upjet-spacelift/apis/v1beta1"
+	v1alpha1cluster "github.com/coopnorge/provider-upjet-spacelift/apis/cluster/v1alpha1"
+	v1beta1 "github.com/coopnorge/provider-upjet-spacelift/apis/cluster/v1beta1"
 )
 
 func init() {
@@ -31,7 +31,7 @@ func init() {
 		v1alpha1mountedfile.SchemeBuilder.AddToScheme,
 		v1alpha1space.SchemeBuilder.AddToScheme,
 		v1alpha1stack.SchemeBuilder.AddToScheme,
-		v1alpha1apis.SchemeBuilder.AddToScheme,
+		v1alpha1cluster.SchemeBuilder.AddToScheme,
 		v1beta1.SchemeBuilder.AddToScheme,
 	)
 }

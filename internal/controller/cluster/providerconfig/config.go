@@ -5,14 +5,24 @@ Copyright 2021 Upbound Inc.
 package providerconfig
 
 import (
+	"github.com/crossplane/crossplane-runtime/v2/pkg/errors"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/event"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/reconciler/providerconfig"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
 	"github.com/crossplane/upjet/v2/pkg/controller"
 	ctrl "sigs.k8s.io/controller-runtime"
 
-	"github.com/coopnorge/provider-upjet-spacelift/apis/v1beta1"
+	"github.com/coopnorge/provider-upjet-spacelift/apis/cluster/v1beta1"
 )
+
+// SetupWebhookWithManager registers the conversion webhook for ProviderConfig.
+func SetupWebhookWithManager(mgr ctrl.Manager) error {
+	if err := ctrl.NewWebhookManagedBy(mgr, &v1beta1.ProviderConfig{}).
+		Complete(); err != nil {
+		return errors.Wrap(err, "cannot register webhook for the kind v1beta1.ProviderConfig")
+	}
+	return nil
+}
 
 // Setup adds a controller that reconciles ProviderConfigs by accounting for
 // their current usage.
@@ -35,13 +45,13 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 			providerconfig.WithRecorder(event.NewAPIRecorder(mgr.GetEventRecorderFor(name))))) //nolint:staticcheck // SA1019: GetEventRecorderFor is required by crossplane-runtime's event.NewAPIRecorder
 }
 
-// SetupGated adds a controller that reconciles ProviderConfigs gated.
+// SetupGated adds a controller that reconciles ProviderConfigs by accounting for
+// their current usage.
 func SetupGated(mgr ctrl.Manager, o controller.Options) error {
-	return Setup(mgr, o)
-}
-
-// SetupWebhookWithManager is a no-op for ProviderConfig since it does not
-// require a conversion webhook.
-func SetupWebhookWithManager(_ ctrl.Manager) error {
+	o.Gate.Register(func() {
+		if err := Setup(mgr, o); err != nil {
+			mgr.GetLogger().Error(err, "unable to setup reconcilers", "gvk", v1beta1.ProviderConfigGroupVersionKind.String())
+		}
+	}, v1beta1.ProviderConfigGroupVersionKind, v1beta1.ProviderConfigUsageGroupVersionKind)
 	return nil
 }

@@ -6,7 +6,7 @@ metadata:
   labels:
     testing.upbound.io/example-name: ireland-kubeconfig
   name: ireland-kubeconfig
-  namespace: upbound-system
+  namespace: crossplane-system
 spec:
   forProvider:
     contentSecretRef:

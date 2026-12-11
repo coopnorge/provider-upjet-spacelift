@@ -6,7 +6,7 @@ metadata:
   labels:
     testing.upbound.io/example-name: prod-k8s-ie
   name: prod-k8s-ie
-  namespace: upbound-system
+  namespace: crossplane-system
 spec:
   forProvider:
     description: "Configuration details for the compute cluster in \U0001F1EE\U0001F1EA"
