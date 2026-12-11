@@ -14,6 +14,128 @@ import (
 	client "sigs.k8s.io/controller-runtime/pkg/client"
 )
 
+// ResolveReferences of this Dependency.
+func (mg *Dependency) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.DependsOnStackID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.DependsOnStackIDRef,
+		Selector:     mg.Spec.ForProvider.DependsOnStackIDSelector,
+		To: reference.To{
+			List:    &StackList{},
+			Managed: &Stack{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.DependsOnStackID")
+	}
+	mg.Spec.ForProvider.DependsOnStackID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.DependsOnStackIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.StackID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.StackIDRef,
+		Selector:     mg.Spec.ForProvider.StackIDSelector,
+		To: reference.To{
+			List:    &StackList{},
+			Managed: &Stack{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.StackID")
+	}
+	mg.Spec.ForProvider.StackID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.StackIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.DependsOnStackID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.DependsOnStackIDRef,
+		Selector:     mg.Spec.InitProvider.DependsOnStackIDSelector,
+		To: reference.To{
+			List:    &StackList{},
+			Managed: &Stack{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.DependsOnStackID")
+	}
+	mg.Spec.InitProvider.DependsOnStackID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.DependsOnStackIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.StackID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.StackIDRef,
+		Selector:     mg.Spec.InitProvider.StackIDSelector,
+		To: reference.To{
+			List:    &StackList{},
+			Managed: &Stack{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.StackID")
+	}
+	mg.Spec.InitProvider.StackID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.StackIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this DependencyReference.
+func (mg *DependencyReference) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.StackDependencyID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.StackDependencyIDRef,
+		Selector:     mg.Spec.ForProvider.StackDependencyIDSelector,
+		To: reference.To{
+			List:    &DependencyList{},
+			Managed: &Dependency{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.StackDependencyID")
+	}
+	mg.Spec.ForProvider.StackDependencyID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.StackDependencyIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.StackDependencyID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.StackDependencyIDRef,
+		Selector:     mg.Spec.InitProvider.StackDependencyIDSelector,
+		To: reference.To{
+			List:    &DependencyList{},
+			Managed: &Dependency{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.StackDependencyID")
+	}
+	mg.Spec.InitProvider.StackDependencyID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.StackDependencyIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
 // ResolveReferences of this Stack.
 func (mg *Stack) ResolveReferences(ctx context.Context, c client.Reader) error {
 	r := reference.NewAPINamespacedResolver(c, mg)

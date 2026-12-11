@@ -1,0 +1,66 @@
+apiVersion: stack.spacelift.upbound.io/v1alpha1
+kind: DependencyReference
+metadata:
+  annotations:
+    meta.upbound.io/example-id: stack/v1alpha1/dependencyreference
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    inputName: APP_DB_URL
+    outputName: DB_CONNECTION_STRING
+    stackDependencyIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: stack.spacelift.upbound.io/v1alpha1
+kind: Stack
+metadata:
+  annotations:
+    meta.upbound.io/example-id: stack/v1alpha1/dependencyreference
+  labels:
+    testing.upbound.io/example-name: app
+  name: app
+spec:
+  forProvider:
+    branch: master
+    name: Application stack
+    repository: app
+
+---
+
+apiVersion: stack.spacelift.upbound.io/v1alpha1
+kind: Stack
+metadata:
+  annotations:
+    meta.upbound.io/example-id: stack/v1alpha1/dependencyreference
+  labels:
+    testing.upbound.io/example-name: infra
+  name: infra
+spec:
+  forProvider:
+    branch: master
+    name: Infrastructure stack
+    repository: core-infra
+
+---
+
+apiVersion: stack.spacelift.upbound.io/v1alpha1
+kind: Dependency
+metadata:
+  annotations:
+    meta.upbound.io/example-id: stack/v1alpha1/dependencyreference
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+spec:
+  forProvider:
+    dependsOnStackIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: infra
+    stackIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: app

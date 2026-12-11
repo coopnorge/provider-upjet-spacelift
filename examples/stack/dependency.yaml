@@ -1,0 +1,14 @@
+apiVersion: stack.spacelift.upbound.io/v1alpha1
+kind: Dependency
+metadata:
+  annotations:
+    meta.crossplane.io/example-id: stack/v1alpha1/dependency
+  labels:
+    testing.crossplane.io/example-name: example-dependency
+  name: example-dependency
+spec:
+  forProvider:
+    stackIdRef:
+      name: example-app-stack
+    dependsOnStackIdRef:
+      name: example-stack

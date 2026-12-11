@@ -12,4 +12,21 @@ func Configure(p *config.Provider) {
 			IgnoredFields: []string{"github_action_deploy"},
 		}
 	})
+
+	p.AddResourceConfigurator("spacelift_stack_dependency", func(r *config.Resource) {
+		r.ShortGroup = "stack"
+		r.References["stack_id"] = config.Reference{
+			TerraformName: "spacelift_stack",
+		}
+		r.References["depends_on_stack_id"] = config.Reference{
+			TerraformName: "spacelift_stack",
+		}
+	})
+
+	p.AddResourceConfigurator("spacelift_stack_dependency_reference", func(r *config.Resource) {
+		r.ShortGroup = "stack"
+		r.References["stack_dependency_id"] = config.Reference{
+			TerraformName: "spacelift_stack_dependency",
+		}
+	})
 }

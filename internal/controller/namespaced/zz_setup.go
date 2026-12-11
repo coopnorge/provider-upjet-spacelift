@@ -17,6 +17,8 @@ import (
 	mountedfile "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/mountedfile/mountedfile"
 	providerconfig "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/providerconfig"
 	space "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/space/space"
+	dependency "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/stack/dependency"
+	dependencyreference "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/stack/dependencyreference"
 	stack "github.com/coopnorge/provider-upjet-spacelift/internal/controller/namespaced/stack/stack"
 )
 
@@ -32,6 +34,8 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		mountedfile.Setup,
 		providerconfig.Setup,
 		space.Setup,
+		dependency.Setup,
+		dependencyreference.Setup,
 		stack.Setup,
 	} {
 		if err := setup(mgr, o); err != nil {
@@ -53,6 +57,8 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		mountedfile.SetupGated,
 		providerconfig.SetupGated,
 		space.SetupGated,
+		dependency.SetupGated,
+		dependencyreference.SetupGated,
 		stack.SetupGated,
 	} {
 		if err := setup(mgr, o); err != nil {
@@ -73,6 +79,8 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		mountedfile.SetupWebhookWithManager,
 		providerconfig.SetupWebhookWithManager,
 		space.SetupWebhookWithManager,
+		dependency.SetupWebhookWithManager,
+		dependencyreference.SetupWebhookWithManager,
 		stack.SetupWebhookWithManager,
 	} {
 		if err := setup(mgr); err != nil {
