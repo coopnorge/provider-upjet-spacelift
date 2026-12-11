@@ -1,0 +1,15 @@
+apiVersion: stack.spacelift.upbound.io/v1alpha1
+kind: DependencyReference
+metadata:
+  annotations:
+    meta.crossplane.io/example-id: stack/v1alpha1/dependencyreference
+  labels:
+    testing.crossplane.io/example-name: example-dependency-reference
+  name: example-dependency-reference
+spec:
+  forProvider:
+    stackDependencyIdRef:
+      name: example-dependency
+    outputName: DB_CONNECTION_STRING
+    inputName: TF_VAR_db_connection_string
+    triggerAlways: false

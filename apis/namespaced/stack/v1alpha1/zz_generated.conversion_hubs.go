@@ -7,4 +7,10 @@
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *Dependency) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *DependencyReference) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Stack) Hub() {}
