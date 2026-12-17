@@ -11,10 +11,10 @@ require (
 	github.com/go-logr/logr v1.4.3
 	github.com/pkg/errors v0.9.1
 	google.golang.org/grpc v1.83.2
-	k8s.io/api v0.37.1
+	k8s.io/api v0.37.3
 	k8s.io/apiextensions-apiserver v0.36.2
-	k8s.io/apimachinery v0.37.1
-	k8s.io/client-go v0.37.1
+	k8s.io/apimachinery v0.37.3
+	k8s.io/client-go v0.37.3
 	sigs.k8s.io/controller-runtime v0.24.1
 	sigs.k8s.io/controller-tools v0.21.0
 )
